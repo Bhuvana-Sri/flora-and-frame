@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+
+# Lock files
+yarn.lock
+package-lock.json
+
+# Generated / cache
+*.min.js
+.cache
