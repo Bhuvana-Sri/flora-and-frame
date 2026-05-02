@@ -1,15 +1,43 @@
-import { CONTACT_EMAIL, INSTAGRAM_URL } from '../constants'
+import { useState } from 'react'
+import { INSTAGRAM_URL } from '../constants'
+import { supabase } from '../lib/supabase'
 
 function Contact() {
-  function handleSubmit(e) {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitMessage, setSubmitMessage] = useState('')
+
+  async function handleSubmit(e) {
     e.preventDefault()
     const form = e.target
     const email = form.email.value.trim()
     const message = form.message.value.trim()
-    const subject = encodeURIComponent('Flora & Frame – Contact')
-    const body = encodeURIComponent(`From: ${email}\n\n${message}`)
-    const mailto = `mailto:${CONTACT_EMAIL.replace('&', '%26')}?subject=${subject}&body=${body}`
-    window.location.href = mailto
+
+    if (!supabase) {
+      setSubmitMessage(
+        'Supabase is not configured yet. Add env keys to enable form storage.'
+      )
+      return
+    }
+
+    setIsSubmitting(true)
+    setSubmitMessage('')
+
+    const { error } = await supabase.from('contact_messages').insert({
+      email,
+      message,
+    })
+
+    setIsSubmitting(false)
+
+    if (error) {
+      setSubmitMessage(
+        'Could not send your message right now. Please try again in a moment.'
+      )
+      return
+    }
+
+    form.reset()
+    setSubmitMessage('Thanks! Your message has been sent.')
   }
 
   return (
@@ -37,9 +65,15 @@ function Contact() {
               <input
                 type="submit"
                 id="submit"
-                value="Send"
+                value={isSubmitting ? 'Sending...' : 'Send'}
                 className="submit"
+                disabled={isSubmitting}
               />
+              {submitMessage ? (
+                <p className="form-feedback" role="status" aria-live="polite">
+                  {submitMessage}
+                </p>
+              ) : null}
             </div>
           </form>
         </div>

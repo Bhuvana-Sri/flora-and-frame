@@ -1,32 +1,32 @@
 # Flora & Frame
 
-A React single-page app for Flora & Frame — flowers and keepsakes, crafted with love.
+A responsive florist portfolio website built with React, Vite and Supabase.
 
-## Run locally
+## Why this project
 
-```bash
-yarn
-yarn dev
-```
+`Flora & Frame` is designed as a modern small-business landing page with:
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+- Clear service presentation (Events, Customs, Keepsakes)
+- Visual storytelling through curated floral imagery
+- Mobile-first responsive layout
+- Contact section for customer inquiries
 
-## Build for production
+This project demonstrates practical front-end skills in component structure, responsive CSS, UX polish, and deployment readiness.
 
-```bash
-yarn build
-```
+## Tech Stack
 
-Output goes to `dist/`. Serve that folder with any static host (e.g. `npx serve dist` or deploy to Vercel/Netlify).
+- React
+- Vite
+- CSS3 (custom styles + responsive breakpoints)
+- ESLint + Prettier
+- Supabase (contact form submissions)
 
-## Project structure
+## Features
 
-- `public/` — static assets (logo, dried.jpg, custom.jpg)
-- `src/` — React app
-  - `components/` — Header, Hero, Services, Our Story, Contact
-  - `App.jsx` — landing page composition
-  - `index.css` — global styles
+- Service showcase cards for Events, Customs, and Keepsakes
+- Responsive layout across mobile and desktop
+- Contact form that stores messages in Supabase
+- Social links (Instagram)
 
-## Tech
 
-- [Vite](https://vitejs.dev/) + [React](https://react.dev/)
+
