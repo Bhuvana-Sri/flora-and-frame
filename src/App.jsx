@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import Services from './components/Services'
 import OurStory from './components/OurStory'
 import Contact from './components/Contact'
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <OurStory />
         <Contact />
       </main>
+      <Analytics />
     </>
   )
 }
